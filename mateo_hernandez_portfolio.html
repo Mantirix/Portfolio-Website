@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Mateo Hernandez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050810;
+    --bg2: #080d18;
+    --bg3: #0c1424;
+    --surface: rgba(13, 22, 42, 0.7);
+    --border: rgba(0, 200, 255, 0.12);
+    --border-bright: rgba(0, 200, 255, 0.35);
+    --accent: #00c8ff;
+    --accent2: #0060ff;
+    --accent3: #7b2fff;
+    --neon: #00ffcc;
+    --text: #e8f0ff;
+    --text2: #8fa5c9;
+    --text3: #4a6080;
+    --danger: #ff4d6a;
+    --font-display: 'Syne', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-display);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,200,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,200,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(5, 8, 16, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+  }
+
+  .nav-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+
+  .nav-logo {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 0;
+    list-style: none;
+    overflow-x: auto;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 0 10px;
+    height: 60px;
+    line-height: 60px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text2);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    transition: color 0.2s;
+    border-bottom: 2px solid transparent;
+  }
+
+  .nav-links a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 2rem 4rem;
+    position: relative;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 400px;
+    background: radial-gradient(ellipse, rgba(0,96,255,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    border: 1px solid var(--border-bright);
+    padding: 6px 16px;
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+  }
+
+  .hero-name {
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    background: linear-gradient(135deg, #ffffff 0%, var(--accent) 50%, var(--accent3) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+  }
+
+  .hero-title {
+    font-size: 1.1rem;
+    color: var(--text2);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    font-family: var(--font-mono);
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--text2);
+    max-width: 500px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.8;
+  }
+
+  .btn-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+    font-weight: 700;
+  }
+
+  .btn-primary:hover { background: #33d4ff; transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--border-bright);
+  }
+
+  .btn-outline:hover { background: rgba(0,200,255,0.08); transform: translateY(-2px); }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 6rem 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 3rem;
+  }
+
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    margin-bottom: 3rem;
+    opacity: 0.4;
+  }
+
+  /* ── GLASS CARD ── */
+  .glass {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    backdrop-filter: blur(10px);
+    transition: border-color 0.3s;
+  }
+
+  .glass:hover { border-color: var(--border-bright); }
+
+  /* ── ABOUT ── */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+  @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; } }
+
+  .stat-card {
+    background: rgba(0,200,255,0.05);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    border-radius: 4px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--text2);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+  }
+
+  /* ── CAREER & EDUCATION ── */
+  .edu-block {
+    padding-left: 1.5rem;
+    border-left: 2px solid var(--border-bright);
+    margin-bottom: 2rem;
+  }
+
+  .edu-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+  }
+
+  .edu-sub {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+
+  .skill-chip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(0,200,255,0.05);
+    border: 1px solid var(--border);
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+  }
+
+  .skill-chip:hover { border-color: var(--accent); background: rgba(0,200,255,0.1); }
+
+  .skill-icon { font-size: 18px; }
+
+  /* ── LABS ── */
+  .lab-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    transition: border-color 0.3s;
+  }
+
+  .lab-card:hover { border-color: var(--border-bright); }
+
+  .lab-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    background: rgba(0,200,255,0.1);
+    color: var(--accent);
+    border: 1px solid var(--border-bright);
+    padding: 3px 10px;
+    border-radius: 2px;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.75rem;
+  }
+
+  .lab-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .lab-meta {
+    font-size: 0.8rem;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    margin-bottom: 1rem;
+  }
+
+  /* ── SOFT SKILLS ── */
+  .soft-skill-item {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+
+  .soft-skill-num {
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--border-bright);
+    line-height: 1.4;
+  }
+
+  /* ── PROJECTS ── */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.75rem;
+    transition: all 0.3s;
+  }
+
+  .project-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+
+  .project-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--neon);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .project-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; }
+
+  .bullet-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .bullet-list li {
+    padding: 4px 0 4px 1.2rem;
+    position: relative;
+    font-size: 0.875rem;
+    color: var(--text2);
+  }
+
+  .bullet-list li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  /* ── CERT PLAN ── */
+  .cert-timeline { position: relative; padding-left: 2rem; }
+
+  .cert-timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent3), transparent);
+  }
+
+  .cert-item {
+    position: relative;
+    margin-bottom: 2rem;
+    padding-left: 1.5rem;
+  }
+
+  .cert-item::before {
+    content: '';
+    position: absolute;
+    left: -2.3rem;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+  }
+
+  .cert-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .cert-seq {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    margin-top: 2px;
+  }
+
+  /* ── RESUME ── */
+  .resume-frame {
+    width: 100%;
+    height: 800px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: #fff;
+  }
+
+  /* ── CONTACT ── */
+  .contact-card {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text3);
+  }
+
+  footer a { color: var(--accent); text-decoration: none; }
+
+  /* Scan line effect on hover for cards */
+  .lab-card::after, .project-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .lab-card, .project-card { position: relative; overflow: hidden; }
+  .lab-card:hover::after, .project-card:hover::after { opacity: 1; }
+
+  /* Text styling */
+  p { color: var(--text2); line-height: 1.8; margin-bottom: 1rem; }
+  p:last-child { margin-bottom: 0; }
+  strong { color: var(--text); font-weight: 700; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 3px; }
+
+  /* Fade in animation */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  section { animation: fadeUp 0.6s ease both; }
+
+  /* alt section bg */
+  .section-alt { background: rgba(0,96,255,0.03); }
+
+  .highlight {
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">MH.portfolio</a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#career">Career & Education</a></li>
+      <li><a href="#skills">Tech Skills</a></li>
+      <li><a href="#labs">Lab Experience</a></li>
+      <li><a href="#softskills">Soft Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certs">Certs Plan</a></li>
+      <li><a href="#resume">Resume</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-glow"></div>
+  <div>
+    <div class="hero-tag">&#x2022; Portfolio</div>
+    <h1 class="hero-name">Mateo Hernandez</h1>
+    <p class="hero-title">Cybersecurity · Ethical Hacking · Penetration Testing · Cloud Security</p>
+    <p class="hero-desc">IT-423-A Senior IT Seminar &nbsp;|&nbsp; Marymount University &nbsp;|&nbsp; Expected Graduation: May 2026</p>
+    <div class="btn-group">
+      <a href="https://www.linkedin.com/in/mateo-hernandez-100789255" target="_blank" class="btn btn-primary">LinkedIn Profile</a>
+      <a href="#resume" class="btn btn-outline">View Resume</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section-alt">
+  <div class="container">
+    <div class="section-label">// 01 — About Me</div>
+    <h2 class="section-title">Background & Overview</h2>
+    <div class="section-divider"></div>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap:1rem; margin-bottom:3rem;">
+      <div class="stat-card">
+        <div class="stat-num">3.2</div>
+        <div class="stat-label">Cumulative GPA</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">42</div>
+        <div class="stat-label">Classes Completed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">May<br style="line-height:0.5">'26</div>
+        <div class="stat-label">Expected Graduation</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">4+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+    </div>
+
+    <div class="glass">
+      <p>I'm currently majoring in cyber security with an expected graduation date of May 2026. My current cumulative GPA is a 3.2, and I've taken a total of 42 classes if we include the classes of my last semester which spring 2026. My chosen career field includes the area regarding ethical hacking, penetration testing, &amp; cloud security.</p>
+      <p>Some courses that I've taken that relates to these specific fields include IT390-A Attack and Defend which covers ethical hacking basics, utilization of pen-testing tools, and performing various different attack methodologies within labs. IT341-A Data in the Cloud goes over SQL code, cloud security utilizing aws, azure, etc. IT129-B Python Scripting, and IT229-A Advanced Python Applications covered both the core fundamentals and advanced aspects of python coding. IT335-B Software Testing, Documentation and Quality Assurance went over following regulated protocols, testing softwares in various scenarios and providing quality in the process. LA350-A Cyber law provided me with the proper knowledge to follow proper rules and regulations regarding the field of cyber security.</p>
+      <p>I've done courses within hack the box, done various labs with wireshark, tcpdump, kismet, metasploit, nmap, recon-ng, etc. I've also connected with various cybersecurity companies, and also have done my own little start-up which I plan to expand in the near future once I get the experience within the field itself first. Currently focused on school and business ventures, but will allocate more time once I graduate to immediately get the security + certification, then pen-test +, then certified ethical hacker, then OSCP + certification, then eventually the CISSP. This is the certification stack I plan to acquire in the near future immediately after graduation, and plan on attaining them in this order.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CAREER & EDUCATION -->
+<section id="career">
+  <div class="container">
+    <div class="section-label">// 02 — Career Field & Education</div>
+    <h2 class="section-title">Field & Academic Path</h2>
+    <div class="section-divider"></div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem;">
+      <div>
+        <h3 style="font-size:1rem; color:var(--accent); font-family:var(--font-mono); letter-spacing:0.1em; margin-bottom:1.5rem; text-transform:uppercase;">Education</h3>
+        <div class="edu-block">
+          <div class="edu-title">Bachelor of Science: Cybersecurity</div>
+          <div class="edu-sub">Marymount University, Arlington, VA &nbsp;|&nbsp; Expected May 2026</div>
+          <p>GPA: 3.4 &nbsp;|&nbsp; 2x Dean's List (Fall 2024, Fall 2025) &nbsp;|&nbsp; Academic All-American (DIII Collegiate Wrestler)</p>
+        </div>
+
+        <h3 style="font-size:1rem; color:var(--accent); font-family:var(--font-mono); letter-spacing:0.1em; margin-bottom:1.5rem; text-transform:uppercase;">Relevant Coursework</h3>
+        <div class="edu-block">
+          <div class="edu-title">IT390-A — Attack and Defend</div>
+          <p>Ethical hacking basics, pen-testing tools, attack methodologies within labs</p>
+        </div>
+        <div class="edu-block">
+          <div class="edu-title">IT341-A — Data in the Cloud</div>
+          <p>SQL code, cloud security utilizing AWS, Azure, etc.</p>
+        </div>
+        <div class="edu-block">
+          <div class="edu-title">IT129-B &amp; IT229-A — Python Scripting &amp; Advanced Python</div>
+          <p>Core fundamentals and advanced aspects of python coding</p>
+        </div>
+        <div class="edu-block">
+          <div class="edu-title">IT335-B — Software Testing, Documentation &amp; QA</div>
+          <p>Regulated protocols, testing softwares in various scenarios</p>
+        </div>
+        <div class="edu-block">
+          <div class="edu-title">LA350-A — Cyber Law</div>
+          <p>Rules and regulations regarding the field of cyber security</p>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="font-size:1rem; color:var(--accent); font-family:var(--font-mono); letter-spacing:0.1em; margin-bottom:1.5rem; text-transform:uppercase;">Career Focus</h3>
+        <div class="glass" style="margin-bottom:1.5rem;">
+          <div class="edu-title" style="margin-bottom:0.5rem;">Ethical Hacking &amp; Penetration Testing</div>
+          <p>Hands-on experience with attack methodologies, vulnerability scanning, and exploitation using tools such as Metasploit, Nmap, hping3, Spike, and more within controlled lab environments.</p>
+        </div>
+        <div class="glass" style="margin-bottom:1.5rem;">
+          <div class="edu-title" style="margin-bottom:0.5rem;">Cloud Security</div>
+          <p>Web and cloud security across platforms including AWS, Azure, Hostinger, Wix, and WordPress. Background in securing cloud-hosted infrastructure and managing data integrity.</p>
+        </div>
+        <div class="glass" style="margin-bottom:1.5rem;">
+          <div class="edu-title" style="margin-bottom:0.5rem;">Entrepreneurship — Mantirix Cybersecurity Solutions LLC</div>
+          <p>Founded a cybersecurity company performing network assessments and vulnerability testing. Plans to expand upon gaining additional professional field experience post-graduation.</p>
+        </div>
+
+        <h3 style="font-size:1rem; color:var(--accent); font-family:var(--font-mono); letter-spacing:0.1em; margin-bottom:1.5rem; text-transform:uppercase;">Professional Experience</h3>
+        <div class="edu-block">
+          <div class="edu-title">Mantirix Cybersecurity Solutions LLC — Founder &amp; Penetration Testing Lead</div>
+          <div class="edu-sub">Aug 2025 – Present</div>
+          <p>Established a cyber security company that performs network assessment and vulnerability testing. Utilizes simulated attack techniques to locate vulnerabilities in clients' networks and enhance their overall defensive posture. Responsible for protecting clients' data by meeting confidentiality and integrity standards as required.</p>
+        </div>
+        <div class="edu-block">
+          <div class="edu-title">America's Best Home Improvement — Supervisor of Operations</div>
+          <div class="edu-sub">May 2021 – Aug 2022</div>
+          <p>Coordinated equipment and documentation, ensured safety compliance at multiple job sites. Developed digital process for workflow tracking and access control. Worked closely with IT department to implement security measures for sensitive project files and cloud-based collaboration tools.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNICAL SKILLS -->
+<section id="skills" class="section-alt">
+  <div class="container">
+    <div class="section-label">// 03 — Technical Skills</div>
+    <h2 class="section-title">Tools, Platforms &amp; Technologies</h2>
+    <div class="section-divider"></div>
+
+    <div class="glass" style="margin-bottom:2rem;">
+      <p>I have skills which include penetration testing, scanning wireless networks, monitoring networks and assessing them to make sure they're safe, and web/cloud security in various platforms such as aws, azure, and hosters such as hostinger, wix, and wordpress. I attain skills in utilizing various cybersecurity linux hacking tools and methodologies. This includes utilizing tools such as wireshark to scan networks and analyze packets efficiently. Also utilizing tcpdump for fast packet analysis within the terminal, and kismet for monitoring wireless networks and finding suspicious devices, and detecting various vulnerabilities. Metasploit and Nmap where also utilized to test real vulnerabilities within systems to simulate real cyber attacks and discovering of open ports, and hosts within networks. Also a common utilized framework tool known as Recon-ng to gather open source information about organizations which include pulling ips, domains, etc. I've become proficient and familiar with python coding to understand what the code in turn operates, also i've become familiar with linux and the operating system as a whole.</p>
+    </div>
+
+    <h3 style="font-size:0.85rem; color:var(--text2); font-family:var(--font-mono); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:1.25rem;">Cybersecurity &amp; Offensive Tools</h3>
+    <div class="skills-grid" style="margin-bottom:2rem;">
+      <div class="skill-chip"><span class="skill-icon">🔬</span> Wireshark</div>
+      <div class="skill-chip"><span class="skill-icon">⚡</span> tcpdump</div>
+      <div class="skill-chip"><span class="skill-icon">📡</span> Kismet</div>
+      <div class="skill-chip"><span class="skill-icon">💥</span> Metasploit</div>
+      <div class="skill-chip"><span class="skill-icon">🔍</span> Nmap</div>
+      <div class="skill-chip"><span class="skill-icon">🕵️</span> Recon-ng</div>
+      <div class="skill-chip"><span class="skill-icon">🧪</span> hping3</div>
+      <div class="skill-chip"><span class="skill-icon">🐛</span> Spike (Fuzzer)</div>
+      <div class="skill-chip"><span class="skill-icon">🛡️</span> OpenVAS / Greenbone</div>
+      <div class="skill-chip"><span class="skill-icon">🔓</span> Scanless</div>
+    </div>
+
+    <h3 style="font-size:0.85rem; color:var(--text2); font-family:var(--font-mono); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:1.25rem;">Cloud &amp; Web Platforms</h3>
+    <div class="skills-grid" style="margin-bottom:2rem;">
+      <div class="skill-chip"><span class="skill-icon">☁️</span> AWS</div>
+      <div class="skill-chip"><span class="skill-icon">☁️</span> Azure</div>
+      <div class="skill-chip"><span class="skill-icon">🌐</span> Hostinger</div>
+      <div class="skill-chip"><span class="skill-icon">🌐</span> Wix</div>
+      <div class="skill-chip"><span class="skill-icon">🌐</span> WordPress</div>
+    </div>
+
+    <h3 style="font-size:0.85rem; color:var(--text2); font-family:var(--font-mono); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:1.25rem;">Programming &amp; Operating Systems</h3>
+    <div class="skills-grid">
+      <div class="skill-chip"><span class="skill-icon">🐍</span> Python (Core + Advanced)</div>
+      <div class="skill-chip"><span class="skill-icon">🗄️</span> SQL</div>
+      <div class="skill-chip"><span class="skill-icon">🐧</span> Linux (Kali, Ubuntu)</div>
+      <div class="skill-chip"><span class="skill-icon">🔐</span> SSH / Key-Based Auth</div>
+      <div class="skill-chip"><span class="skill-icon">📦</span> Hack The Box (HTB)</div>
+    </div>
+  </div>
+</section>
+
+<!-- LABS -->
+<section id="labs">
+  <div class="container">
+    <div class="section-label">// 04 — Assignment Proof / Lab Experience</div>
+    <h2 class="section-title">Lab Validation &amp; Evidence</h2>
+    <div class="section-divider"></div>
+
+    <div class="lab-card">
+      <div class="lab-badge">Assignment Proof #1</div>
+      <div class="lab-title">Lab 6 — Network Attacks and Attack Vectors</div>
+      <div class="lab-meta">Marymount University &nbsp;|&nbsp; IT 390-A Attack and Defend &nbsp;|&nbsp; Professor Sankare</div>
+      <p><strong>Technical Skills Developed:</strong> SSH was used to connect to and securely access the Ubuntu server remotely (key generation and key based authentication), after which hping3 was used for the SYN scan, port sweep, tracerouting of networks, and testing of target systems. Finally spike was used to fuzz vulnserver using both built in and custom scripts which resulted in a crash that proved a vulnerabilty existed in the TRUN command.</p>
+    </div>
+
+    <div class="lab-card">
+      <div class="lab-badge">Assignment Proof #2</div>
+      <div class="lab-title">Lab 4 — Performing Vulnerability Scanning</div>
+      <div class="lab-meta">Marymount University &nbsp;|&nbsp; IT 390-A Attack and Defend &nbsp;|&nbsp; Professor Sankare</div>
+      <p><strong>Technical Skills Developed:</strong> Utilized a hands-on approach with an in-depth vulnerability assessment method for testing an authorized target utilizing multiple types of scanning methodologies from inside of a Kali Linux environment. Initially, Scanless was utilized as an anonymous third party scanner to determine the number of open ports that are running on the system along with the type of service that is utilizing those ports. Following this, HPing3 was run to provide the ability to utilize SYN scans, port sweeps, traceroute analysis and to discover when the system went online last via packet-level probing. OpenVAS (Greenbone Vulnerability Manager) was then set up and run to perform a full vulnerability scan of the target systems. A detailed analysis was performed on the output of the OpenVAS scan to determine what vulnerabilities were found on the systems being scanned, as well as to review and implement the recommendations for resolving the identified vulnerabilities.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOFT SKILLS -->
+<section id="softskills" class="section-alt">
+  <div class="container">
+    <div class="section-label">// 05 — Soft Skills</div>
+    <h2 class="section-title">Professional Competencies</h2>
+    <div class="section-divider"></div>
+
+    <div class="glass" style="margin-bottom:2.5rem;">
+      <p>The below is a ranked list of the soft skills I've developed through course work, lab experiences, individual learning, and my own startup — in order of most relevant to ethical hacking, penetration testing, and cloud security.</p>
+    </div>
+
+    <div class="soft-skill-item">
+      <div class="soft-skill-num">01</div>
+      <div>
+        <div style="font-weight:700; margin-bottom:0.25rem;">Analytical Thinking &amp; Problem Solving</div>
+        <p>Developed from hands-on attack &amp; defend labs in IT390 (SYN Scanning, Fuzzing, Vulnerability Analysis) and independent Hack The Box Challenges.</p>
+      </div>
+    </div>
+    <div class="soft-skill-item">
+      <div class="soft-skill-num">02</div>
+      <div>
+        <div style="font-weight:700; margin-bottom:0.25rem;">Attention to Detail</div>
+        <p>Developed from IT335 software testing &amp; QA and the analysis of openvas output for vulnerabilities that are identified during the labs in IT390.</p>
+      </div>
+    </div>
+    <div class="soft-skill-item">
+      <div class="soft-skill-num">03</div>
+      <div>
+        <div style="font-weight:700; margin-bottom:0.25rem;">Ethical Judgment &amp; Professional Integrity</div>
+        <p>Developed from LA 350 Cyber law and only performing all lab assessments with permission from the owners and by only targeting systems that have been designated as allowed under established parameters.</p>
+      </div>
+    </div>
+    <div class="soft-skill-item">
+      <div class="soft-skill-num">04</div>
+      <div>
+        <div style="font-weight:700; margin-bottom:0.25rem;">Independent Learning / Self-Direction &amp; Continuous Learning</div>
+        <p>Through Hack The Box on own time, developing my own Cyber Security business, and planning for certifications after graduation (Sec+; Pentest+; CEH; OSCP; CISSP).</p>
+      </div>
+    </div>
+    <div class="soft-skill-item">
+      <div class="soft-skill-num">05</div>
+      <div>
+        <div style="font-weight:700; margin-bottom:0.25rem;">Communicating Effectively / Written &amp; Technical Communication</div>
+        <p>I have developed this skill throughout IT335 documentation and structured lab write ups in IT390 and through converting complex technical information to easy-to-read reports.</p>
+      </div>
+    </div>
+    <div class="soft-skill-item">
+      <div class="soft-skill-num">06</div>
+      <div>
+        <div style="font-weight:700; margin-bottom:0.25rem;">Flexibility / Adaptability</div>
+        <p>Developing through working with multiple attack methods in IT390 as well as working through AWS, Azure, Hostinger, Wix, WordPress in IT341.</p>
+      </div>
+    </div>
+    <div class="soft-skill-item">
+      <div class="soft-skill-num">07</div>
+      <div>
+        <div style="font-weight:700; margin-bottom:0.25rem;">Research &amp; Information Gathering (OSINT)</div>
+        <p>Utilized Recon-ng in IT390 for gathering IP addresses, domains, and organization information about permitted subjects.</p>
+      </div>
+    </div>
+    <div class="soft-skill-item">
+      <div class="soft-skill-num">08</div>
+      <div>
+        <div style="font-weight:700; margin-bottom:0.25rem;">Organizing Time and Prioritizing</div>
+        <p>Proven by maintaining an average of a 3.2 GPA over 42 classes, all while creating and managing a company that is related to cybersecurity as well as doing additional self-motivated training outside of class.</p>
+      </div>
+    </div>
+    <div class="soft-skill-item">
+      <div class="soft-skill-num">09</div>
+      <div>
+        <div style="font-weight:700; margin-bottom:0.25rem;">Taking Initiative and Entrepreneurial Spirit</div>
+        <p>Established and developed a personal cybersecurity startup during my college degree program.</p>
+      </div>
+    </div>
+    <div class="soft-skill-item" style="border-bottom:none;">
+      <div class="soft-skill-num">10</div>
+      <div>
+        <div style="font-weight:700; margin-bottom:0.25rem;">Networking and Relationship Development</div>
+        <p>Proved by initiating contact and establishing relationships with multiple cybersecurity organizations during my college degree program.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label">// 06 — Projects</div>
+    <h2 class="section-title">Projects as Evidence of Soft Skills</h2>
+    <div class="section-divider"></div>
+
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-tag">Project 1 &nbsp;|&nbsp; IT390-A · Marymount University</div>
+        <div class="project-title">Lab 6 — Network Attacks &amp; Attack Vectors</div>
+        <p>Used ssh-keygen and key-authentication to log into remote ubuntu-server, then ran Hping3 to perform SYN-scan; port-sweep; traceroute. Last run spike against vulnserver (with default &amp; custom script) and crashed it using trun-command which confirmed that a Buffer Overflow Vulnerability existed on the system.</p>
+        <p style="font-size:0.8rem; color:var(--accent); font-family:var(--font-mono); margin-top:0.75rem;">Soft Skills Demonstrated:</p>
+        <ul class="bullet-list">
+          <li>Analytical Thought Process – Analytically worked through every part of each attack phase and analyzed all output to confirm a legitimate vulnerability.</li>
+          <li>Attention To Details – Had to configure tools precisely and read scan output carefully.</li>
+          <li>Adaptable – Moved back and forth from ssh, hping3, and spike throughout multiple parts of this lab.</li>
+          <li>Technical Communications – Presented method and findings in a structured Lab Report.</li>
+        </ul>
+      </div>
+
+      <div class="project-card">
+        <div class="project-tag">Project 2 &nbsp;|&nbsp; IT390-A · Marymount University</div>
+        <div class="project-title">Lab 4 — Performing Vulnerability Scanning</div>
+        <p>Performed a complete vulnerability assessment on an authorized target by using multiple tool approaches. Initiated with Scanless for anonymous port enumeration, followed by hping3 for packet-level probing and finally set up and ran openvas (Greenbone Vulnerability manager) for a full vulnerability scanning of the system. Also analyze results from all three tools to categorize the level of each severity and provide remediation steps.</p>
+        <p style="font-size:0.8rem; color:var(--accent); font-family:var(--font-mono); margin-top:0.75rem;">Soft Skills Demonstrated:</p>
+        <ul class="bullet-list">
+          <li>Analytical Thinking – comparison of results from three different tools created a total picture of the attack surface of the target.</li>
+          <li>Research &amp; Information Gathering – structured scanning and OSINT methodologies used to obtain actionable intelligence.</li>
+          <li>Attention to Detail – detailed review of reports from openvas and matched each vulnerability with a recommendation for fix.</li>
+          <li>Technical Communication – lab report was written that covered methodology, findings and suggestions for fixes.</li>
+        </ul>
+      </div>
+
+      <div class="project-card">
+        <div class="project-tag">Project 3 &nbsp;|&nbsp; Independent · Ongoing</div>
+        <div class="project-title">Hack The Box (HTB) Platform Challenges</div>
+        <p>All the HTB machines were done by me outside of any other courses that I was taking. In order to complete an HTB machine you have to do your own research for new exploits/weaknesses in an application, find ways to use your tools in new unexplored areas, and if all else fails think of it in a completely different way than before.</p>
+        <p style="font-size:0.8rem; color:var(--accent); font-family:var(--font-mono); margin-top:0.75rem;">Soft Skills Demonstrated:</p>
+        <ul class="bullet-list">
+          <li>Self-Directed / Self-Motivated – I did these machines as there was no required class work and/or grades involved.</li>
+          <li>Analytical Thinking – Each machine is a one-of-a-kind and can only be solved with the same type of analytical thinking you would use to solve a puzzle.</li>
+          <li>Flexibility (Adaptable) – As I go from machine to machine, my approach changes dramatically with every new machine due to how they present themselves.</li>
+        </ul>
+      </div>
+
+      <div class="project-card">
+        <div class="project-tag">Project 4 &nbsp;|&nbsp; Entrepreneurial Venture · Ongoing</div>
+        <div class="project-title">Personal Cybersecurity Startup — Mantirix Cybersecurity Solutions</div>
+        <p>Established a personal security cyber startup as part of my university studies. I plan to continue to grow that startup upon completion of my education when I have some professional experience. The operation of this startup has allowed me to demonstrate strong time management, along with proactively establishing relationships in my target industry through networking with various cybersecurity organizations.</p>
+        <p style="font-size:0.8rem; color:var(--accent); font-family:var(--font-mono); margin-top:0.75rem;">Soft Skills Demonstrated:</p>
+        <ul class="bullet-list">
+          <li>Entrepreneurial Drive &amp; Initiative – Built an independent venture based on an identified need for service.</li>
+          <li>Proactive Time Management – Successfully operated the startup and completed all coursework (42) and maintained a GPA of 3.2.</li>
+          <li>Network/Relationship Building – Developed relationships with a number of cybersecurity organizations to develop a foundation for a future professional network.</li>
+          <li>Independent Decision Making – Created a detailed post-graduate development strategy for both myself and the startup.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS PLAN -->
+<section id="certs" class="section-alt">
+  <div class="container">
+    <div class="section-label">// 07 — Certifications Plan</div>
+    <h2 class="section-title">Post-Graduation Certification Roadmap</h2>
+    <div class="section-divider"></div>
+
+    <div class="glass" style="margin-bottom:2.5rem;">
+      <p>Currently focused on school and business ventures, but will allocate more time once I graduate to immediately get the security + certification, then pen-test +, then certified ethical hacker, then OSCP + certification, then eventually the CISSP. This is the certification stack I plan to acquire in the near future immediately after graduation, and plan on attaining them in this order.</p>
+    </div>
+
+    <div class="cert-timeline">
+      <div class="cert-item">
+        <div class="cert-name">CompTIA Security+</div>
+        <div class="cert-seq">Step 1 — Immediately After Graduation</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-name">CompTIA PenTest+</div>
+        <div class="cert-seq">Step 2</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-name">Certified Ethical Hacker (CEH)</div>
+        <div class="cert-seq">Step 3</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-name">Offensive Security Certified Professional (OSCP+)</div>
+        <div class="cert-seq">Step 4</div>
+      </div>
+      <div class="cert-item" style="margin-bottom:0;">
+        <div class="cert-name">Certified Information Systems Security Professional (CISSP)</div>
+        <div class="cert-seq">Step 5 — Long-Term Goal</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume">
+  <div class="container">
+    <div class="section-label">// 08 — Resume</div>
+    <h2 class="section-title">Curriculum Vitae</h2>
+    <div class="section-divider"></div>
+
+    <div style="display:flex; justify-content:flex-end; margin-bottom:1.5rem;">
+      <a href="/mnt/user-data/uploads/Mateo_H_Resume__Updated2__docx__3_.pdf" download="Mateo_Hernandez_Resume.pdf" class="btn btn-primary">⬇ Download Resume</a>
+    </div>
+
+    <div class="glass" style="padding:1rem;">
+      <!-- Resume content rendered directly since PDF embed may not work in all viewers -->
+      <div style="background:#fff; color:#111; padding:2.5rem; border-radius:4px; font-family: Georgia, serif; line-height:1.7;">
+        <h1 style="text-align:center; font-size:1.6rem; font-weight:700; margin-bottom:0.25rem; color:#000;">Mateo Hernandez</h1>
+        <p style="text-align:center; font-size:0.875rem; color:#333; margin-bottom:1.5rem;">mateomirandez826@gmail.com &nbsp;|&nbsp; (346) 609-4255 &nbsp;|&nbsp; Arlington, VA</p>
+
+        <hr style="border:none; border-top:2px solid #000; margin-bottom:1rem;">
+        <h2 style="font-size:1rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:#000; margin-bottom:0.5rem;">Professional Summary</h2>
+        <p style="font-size:0.9rem; color:#222; margin-bottom:1.25rem;">A cybersecurity major that has hands on experience for over four years, a background as a business owner, and a mind set of accountability, leadership, and execution. Experienced in system trouble shooting, threat monitoring, and user support in various different environments. A solution based and proactive person who is known for being consistent, disciplined, and having a high performance work ethic, committed to continuously improving my skills and developing new ways to enhance organizational security with ever-evolving tools and techniques.</p>
+
+        <hr style="border:none; border-top:1px solid #ccc; margin-bottom:1rem;">
+        <h2 style="font-size:1rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:#000; margin-bottom:0.75rem;">Education</h2>
+        <div style="margin-bottom:0.75rem;">
+          <div style="display:flex; justify-content:space-between; font-weight:700; font-size:0.9rem; color:#000;">
+            <span>Marymount University</span><span>Arlington, Virginia</span>
+          </div>
+          <div style="font-size:0.875rem; color:#333;">Bachelor of Science: Cybersecurity &nbsp;|&nbsp; Expected in 05/2026 &nbsp;|&nbsp; GPA: 3.4</div>
+          <div style="font-size:0.875rem; color:#333;">Academic Achievements and Honors: 2x Dean's List (Fall 2024, Fall 2025), Academic All-American (DIII Collegiate Wrestler)</div>
+        </div>
+
+        <hr style="border:none; border-top:1px solid #ccc; margin-bottom:1rem;">
+        <h2 style="font-size:1rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:#000; margin-bottom:0.75rem;">Experience</h2>
+
+        <div style="margin-bottom:1rem;">
+          <div style="display:flex; justify-content:space-between; font-weight:700; font-size:0.9rem; color:#000;">
+            <span>Mantirix Cybersecurity Solutions LLC</span><span>Aug 2025 – Present</span>
+          </div>
+          <div style="font-style:italic; font-size:0.875rem; color:#333; margin-bottom:0.4rem;">Founder &amp; Penetration Testing Lead</div>
+          <ul style="padding-left:1.25rem; font-size:0.875rem; color:#222;">
+            <li>Established a cyber security company that performs network assessment and vulnerability testing.</li>
+            <li>Utilizes simulated attack techniques to locate vulnerabilities in clients' networks and enhance their overall defensive posture.</li>
+            <li>Responsible for protecting clients' data by meeting confidentiality and integrity standards as required.</li>
+            <li>Runs all of the operational aspects of the company from when a client is onboarded through to performing technical testing and combines the ability to run a business with the expertise to perform in-depth cybersecurity work.</li>
+          </ul>
+          <div style="font-style:italic; font-size:0.875rem; color:#333; margin-top:0.5rem; margin-bottom:0.4rem;">Web Developer</div>
+          <ul style="padding-left:1.25rem; font-size:0.875rem; color:#222;">
+            <li>Developed and deployed a well-constructed, very secure and user-friendly website that was also built for high-performance and accessibility.</li>
+            <li>Designed the entire technical structure of the site (backend/UI/and frontend) and implemented robust security control measures and encryptive protocols to protect the overall systems integrity and users personal data.</li>
+          </ul>
+        </div>
+
+        <div style="margin-bottom:1rem;">
+          <div style="display:flex; justify-content:space-between; font-weight:700; font-size:0.9rem; color:#000;">
+            <span>America's Best Home Improvement</span><span>May 2021 – Aug 2022</span>
+          </div>
+          <div style="font-style:italic; font-size:0.875rem; color:#333; margin-bottom:0.4rem;">Supervisor of Operations</div>
+          <ul style="padding-left:1.25rem; font-size:0.875rem; color:#222;">
+            <li>Coordinated the use of equipment and documentation as well as ensured all aspects of a project were compliant with all safety requirements at multiple job sites (led teams).</li>
+            <li>Developed a digital process that allowed tracking of workflows and provided a means to control who had access to project information to ensure data was not compromised in any way.</li>
+            <li>Worked closely with our IT department to ensure better security measures could be implemented for the company's sensitive project files and other data shared through cloud based collaboration tools.</li>
+            <li>Ensured that all communications and devices used by employees were secure and adhered to company policies to prevent unauthorized access to company assets.</li>
+          </ul>
+        </div>
+
+        <hr style="border:none; border-top:1px solid #ccc; margin-bottom:1rem;">
+        <h2 style="font-size:1rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:#000; margin-bottom:0.5rem;">Organizations &amp; Achievements</h2>
+        <ul style="padding-left:1.25rem; font-size:0.875rem; color:#222;">
+          <li>Successfully ran and operated a successful pressure washing business (GunkGuards LLC)</li>
+          <li>Successfully managing and operating a cybersecurity firm (Mantirix Cybersecurity Solutions)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:1.5rem;">
+      <a href="/mnt/user-data/uploads/Mateo_H_Resume__Updated2__docx__3_.pdf" download="Mateo_Hernandez_Resume.pdf" class="btn btn-outline">⬇ Download Original PDF Resume</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section-alt">
+  <div class="container">
+    <div class="section-label">// 09 — Contact / LinkedIn</div>
+    <h2 class="section-title">Get In Touch</h2>
+    <div class="section-divider"></div>
+
+    <div class="contact-card">
+      <div class="glass" style="text-align:center; padding:3rem 2rem;">
+        <div style="font-size:3rem; margin-bottom:1rem;">🛡️</div>
+        <h3 style="font-size:1.5rem; font-weight:800; margin-bottom:0.5rem;">Mateo Hernandez</h3>
+        <p style="color:var(--accent); font-family:var(--font-mono); font-size:0.85rem; margin-bottom:2rem;">Cybersecurity · Ethical Hacking · Penetration Testing · Cloud Security</p>
+
+        <div style="display:flex; flex-direction:column; gap:1rem; align-items:center; margin-bottom:2rem;">
+          <div style="font-family:var(--font-mono); font-size:0.9rem; color:var(--text2);">📧 mateomirandez826@gmail.com</div>
+          <div style="font-family:var(--font-mono); font-size:0.9rem; color:var(--text2);">📍 Arlington, Virginia</div>
+        </div>
+
+        <a href="https://www.linkedin.com/in/mateo-hernandez-100789255" target="_blank" class="btn btn-primary" style="font-size:13px;">
+          Connect on LinkedIn
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p style="color:var(--text3); margin-bottom:0.5rem;">Mateo Hernandez &nbsp;|&nbsp; Cybersecurity Portfolio</p>
+  <p><a href="https://www.linkedin.com/in/mateo-hernandez-100789255" target="_blank">linkedin.com/in/mateo-hernandez-100789255</a></p>
+  <p style="margin-top:0.5rem; font-size:10px; color:var(--text3);">IT-423-A Senior IT Seminar &nbsp;·&nbsp; Marymount University &nbsp;·&nbsp; Expected Graduation May 2026</p>
+</footer>
+
+</body>
+</html>
